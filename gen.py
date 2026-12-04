@@ -45,3 +45,15 @@ ICONS = {
 }
 for n, body in ICONS.items():
     open(f'icon/{n}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="{n}"><title>{n}</title>{body}</svg>')
+# Animated "running" chip (SMIL animates inside <img>); a static fallback for reduced motion is "in-review".
+def running(name, text):
+    w = round(8 + 14 + tw(text) + 8)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" viewBox="0 0 {w} 20" role="img" aria-label="{text}">'
+           f'<title>{text}</title><rect x="0.5" y="0.5" width="{w-1}" height="19" rx="9.5" fill="#EFF5FF" stroke="#1E6BFF" stroke-width="1"/>'
+           '<g transform="translate(13.5 10)"><circle r="4.5" fill="none" stroke="#B6D0FF" stroke-width="1.8"/>'
+           '<path d="M0 -4.5 A4.5 4.5 0 0 1 4.5 0" fill="none" stroke="#1E6BFF" stroke-width="1.8" stroke-linecap="round">'
+           '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/></path></g>'
+           f'<text x="22" y="14" fill="#0A4ACC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600">{text}</text></svg>')
+    open(f'chip/{name}.svg', 'w').write(svg)
+running('running', 'running'); running('reviewing', 'reviewing'); running('fixing', 'fixing')
+chip('idle', 'idle', 'neutral'); chip('done', 'done', 'success')
