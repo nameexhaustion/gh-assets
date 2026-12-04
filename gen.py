@@ -57,3 +57,5 @@ def running(name, text):
     open(f'chip/{name}.svg', 'w').write(svg)
 running('running', 'running'); running('reviewing', 'reviewing'); running('fixing', 'fixing')
 chip('idle', 'idle', 'neutral'); chip('done', 'done', 'success')
+# Short "proposed" chips for narrow table columns
+chip('ask-accept', 'accept?', 'warning', dashed=True); chip('ask-fix', 'fix?', 'info', dashed=True)
