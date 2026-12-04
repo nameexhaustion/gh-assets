@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate chip and icon SVGs. Chips: 20px pills, tinted fill, colored text (Polars palette)."""
+"""Generate chip and icon SVGs. Use with <img align="top">: chips are 22px with the 20px pill at the bottom, icons 16x20 with the glyph at the bottom, which centers them on a 24px text line. Chips: pills, tinted fill, colored text (Polars palette)."""
 import os
 W = {c: 6.6 for c in 'abcdefghijklmnopqrstuvwxyz0123456789'}
 W.update({'m': 9.6, 'w': 9.0, 'i': 3.0, 'l': 3.0, 'j': 3.0, 'r': 4.4, 't': 4.2, 'f': 4.0, ' ': 3.4, '-': 4.0, '/': 4.0, '·': 3.4, 'k': 6.0, 's': 5.8, 'c': 6.0})
@@ -16,7 +16,7 @@ def chip(name, text, pal, dot=True, dashed=False):
     pad = 8; dx = 12 if dot else 0
     w = round(pad + dx + tw(text) + pad)
     stroke = f' stroke="{accent}" stroke-width="1"' + (' stroke-dasharray="3 2"' if dashed else '') if pal == 'outline' or dashed else ''
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" viewBox="0 0 {w} 20" role="img" aria-label="{text}">'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="22" viewBox="0 -2 {w} 22" role="img" aria-label="{text}">'
            f'<title>{text}</title><rect x="0.5" y="0.5" width="{w-1}" height="19" rx="9.5" fill="{bg}"{stroke}/>'
            + (DOT.format(x=pad + 3.5, c=accent) if dot else '') +
            f'<text x="{pad+dx}" y="14" fill="{fg}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600">{text}</text></svg>')
@@ -44,11 +44,11 @@ ICONS = {
  'pr': '<g fill="none" stroke="#6B7589" stroke-width="1.6"><circle cx="6" cy="4.5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="14" cy="15.5" r="2"/><line x1="6" y1="6.5" x2="6" y2="13.5"/><path d="M14 13.5 V8.5 C14 6.5 12.5 5 10.5 5 H9"/></g>',
 }
 for n, body in ICONS.items():
-    open(f'icon/{n}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="{n}"><title>{n}</title>{body}</svg>')
+    open(f'icon/{n}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="20" viewBox="0 -5 20 25" role="img" aria-label="{n}"><title>{n}</title>{body}</svg>')
 # Animated "running" chip (SMIL animates inside <img>); a static fallback for reduced motion is "in-review".
 def running(name, text):
     w = round(8 + 14 + tw(text) + 8)
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" viewBox="0 0 {w} 20" role="img" aria-label="{text}">'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="22" viewBox="0 -2 {w} 22" role="img" aria-label="{text}">'
            f'<title>{text}</title><rect x="0.5" y="0.5" width="{w-1}" height="19" rx="9.5" fill="#EFF5FF" stroke="#1E6BFF" stroke-width="1"/>'
            '<g transform="translate(13.5 10)"><circle r="4.5" fill="none" stroke="#B6D0FF" stroke-width="1.8"/>'
            '<path d="M0 -4.5 A4.5 4.5 0 0 1 4.5 0" fill="none" stroke="#1E6BFF" stroke-width="1.8" stroke-linecap="round">'
