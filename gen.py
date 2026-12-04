@@ -32,8 +32,9 @@ chip('accepted', 'accepted', 'neutral'); chip('deferred', 'deferred', 'neutral')
 chip('needs-decision', 'needs your decision', 'warning')
 chip('review', 'review', 'info', dot=False); chip('fix', 'fix round', 'success', dot=False)
 # icons, 20x20
+BRAND = {'claude', 'codex'}  # from simple-icons 13.21.0 (CC0 data; marks are their owners'); kept as committed files
 ICONS = {
- # Claude-style sparkle (generic eight-ray asterisk), terracotta
+ # unused placeholder for claude (generic asterisk)
  'claude': '<g transform="translate(10 10)" stroke="#D97757" stroke-width="2.6" stroke-linecap="round">' + ''.join(
      f'<line x1="0" y1="0" x2="0" y2="-7.5" transform="rotate({a})"/>' for a in range(0, 360, 45)) + '</g>',
  # Codex: terminal prompt glyph on dark tile
@@ -44,6 +45,7 @@ ICONS = {
  'pr': '<g fill="none" stroke="#6B7589" stroke-width="1.6"><circle cx="6" cy="4.5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="14" cy="15.5" r="2"/><line x1="6" y1="6.5" x2="6" y2="13.5"/><path d="M14 13.5 V8.5 C14 6.5 12.5 5 10.5 5 H9"/></g>',
 }
 for n, body in ICONS.items():
+    if n in BRAND: continue
     open(f'icon/{n}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="20" viewBox="0 -5 20 25" role="img" aria-label="{n}"><title>{n}</title>{body}</svg>')
 # Animated "running" chip (SMIL animates inside <img>); a static fallback for reduced motion is "in-review".
 def running(name, text):
